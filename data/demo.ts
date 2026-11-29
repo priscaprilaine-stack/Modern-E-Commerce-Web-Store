@@ -1,0 +1,113 @@
+import type { Category, Product } from '~/types/shop'
+
+// Données de démonstration utilisées tant que Strapi n'est pas joignable.
+export const DEMO_CATEGORIES: Category[] = [
+  { id: 'cat-vetements', name: 'Vêtements', slug: 'vetements', image: 'https://images.pexels.com/photos/7818329/pexels-photo-7818329.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
+  { id: 'cat-chaussures', name: 'Chaussures', slug: 'chaussures', image: 'https://images.pexels.com/photos/27204251/pexels-photo-27204251.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
+  { id: 'cat-accessoires', name: 'Accessoires', slug: 'accessoires', image: 'https://images.pexels.com/photos/27046143/pexels-photo-27046143.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
+  { id: 'cat-electronique', name: 'Électronique', slug: 'electronique', image: 'https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
+]
+
+const category = (slug: string) => {
+  const found = DEMO_CATEGORIES.find(item => item.slug === slug)
+  return found ? { name: found.name, slug: found.slug } : null
+}
+
+export const DEMO_PRODUCTS: Product[] = [
+  {
+    id: 'demo-1',
+    title: 'Sneakers Blanches Minimal',
+    description: 'Des sneakers en cuir lisse au profil épuré, semelle légère et confort toute la journée. Un basique qui s\'associe à toutes les tenues.',
+    price: 129,
+    compareAtPrice: null,
+    stock: 12,
+    images: ['https://images.pexels.com/photos/27204251/pexels-photo-27204251.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', 'https://images.pexels.com/photos/11292946/pexels-photo-11292946.jpeg?auto=compress&cs=tinysrgb&h=650&w=940'],
+    category: category('chaussures'),
+    featured: true,
+    createdAt: '2026-11-08T09:00:00.000Z',
+  },
+  {
+    id: 'demo-2',
+    title: 'Sac en Cuir Structuré',
+    description: 'Un sac en cuir pleine fleur à la structure nette, anse rembourrée et doublure soignée. Fabriqué pour durer.',
+    price: 249,
+    compareAtPrice: 299,
+    stock: 5,
+    images: ['https://images.pexels.com/photos/27174573/pexels-photo-27174573.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', 'https://images.pexels.com/photos/27046143/pexels-photo-27046143.jpeg?auto=compress&cs=tinysrgb&h=650&w=940'],
+    category: category('accessoires'),
+    featured: true,
+    createdAt: '2026-11-05T09:00:00.000Z',
+  },
+  {
+    id: 'demo-3',
+    title: 'Casque Sans Fil Premium',
+    description: 'Réduction de bruit active, autonomie de 30 heures et son équilibré. Un casque confortable pour le quotidien comme pour le travail.',
+    price: 199,
+    compareAtPrice: null,
+    stock: 20,
+    images: ['https://images.pexels.com/photos/3394653/pexels-photo-3394653.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', 'https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&h=650&w=940'],
+    category: category('electronique'),
+    featured: true,
+    createdAt: '2026-10-28T09:00:00.000Z',
+  },
+  {
+    id: 'demo-4',
+    title: 'Montre Chronographe Cuir',
+    description: 'Boîtier acier brossé, cadran sobre et bracelet cuir souple. Précision et élégance pour toutes les occasions.',
+    price: 189,
+    compareAtPrice: 229,
+    stock: 3,
+    images: ['https://images.pexels.com/photos/28977357/pexels-photo-28977357.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', 'https://images.pexels.com/photos/15210883/pexels-photo-15210883.jpeg?auto=compress&cs=tinysrgb&h=650&w=940'],
+    category: category('accessoires'),
+    featured: false,
+    createdAt: '2026-11-02T09:00:00.000Z',
+  },
+  {
+    id: 'demo-5',
+    title: 'T-shirt Coton Bio',
+    description: 'Un t-shirt en coton biologique à la coupe droite et au tombé impeccable. Doux, respirant et durable.',
+    price: 39,
+    compareAtPrice: null,
+    stock: 40,
+    images: ['https://images.pexels.com/photos/8146450/pexels-photo-8146450.jpeg?auto=compress&cs=tinysrgb&h=650&w=940'],
+    category: category('vetements'),
+    featured: false,
+    createdAt: '2026-10-20T09:00:00.000Z',
+  },
+  {
+    id: 'demo-6',
+    title: 'Smartphone Édition Minimal',
+    description: 'Écran OLED de 6,7 pouces, double capteur photo et boîtier fin en aluminium. Une expérience fluide et sobre.',
+    price: 749,
+    compareAtPrice: null,
+    stock: 0,
+    images: ['https://images.pexels.com/photos/17984647/pexels-photo-17984647.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', 'https://images.pexels.com/photos/29765803/pexels-photo-29765803.jpeg?auto=compress&cs=tinysrgb&h=650&w=940'],
+    category: category('electronique'),
+    featured: true,
+    createdAt: '2026-11-07T09:00:00.000Z',
+  },
+  {
+    id: 'demo-7',
+    title: 'Lunettes de Soleil Écaille',
+    description: 'Monture en acétate écaille et verres polarisés filtrant 100 % des UV. Une touche de caractère pour vos journées ensoleillées.',
+    price: 119,
+    compareAtPrice: null,
+    stock: 8,
+    images: ['https://images.pexels.com/photos/10237074/pexels-photo-10237074.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', 'https://images.pexels.com/photos/928364/pexels-photo-928364.jpeg?auto=compress&cs=tinysrgb&h=650&w=940'],
+    category: category('accessoires'),
+    featured: false,
+    createdAt: '2026-11-03T09:00:00.000Z',
+  },
+  {
+    id: 'demo-8',
+    title: 'Casque Studio Blanc',
+    description: 'Casque filaire haute fidélité aux coussinets en mousse à mémoire de forme, pour une écoute précise et détaillée.',
+    price: 279,
+    compareAtPrice: 319,
+    stock: 6,
+    images: ['https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&h=650&w=940'],
+    category: category('electronique'),
+    featured: false,
+    createdAt: '2026-10-30T09:00:00.000Z',
+  },
+]
